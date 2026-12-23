@@ -1,0 +1,52 @@
+/* Shared multi-page navigation bar */
+.page-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(19, 35, 58, 0.14);
+  box-shadow: 0 6px 20px rgba(19, 35, 58, 0.08);
+}
+[data-theme="dark"] .page-nav {
+  background: rgba(22, 30, 46, 0.86);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.page-nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font: 600 13px/1 'Geist', sans-serif;
+  color: #13233A;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+[data-theme="dark"] .page-nav a {
+  color: #F4F1EA;
+}
+.page-nav a:hover {
+  background: rgba(19, 35, 58, 0.08);
+}
+[data-theme="dark"] .page-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.page-nav a[aria-current="page"] {
+  background: #13233A;
+  color: #FFFDF7;
+}
+[data-theme="dark"] .page-nav a[aria-current="page"] {
+  background: #FFD23F;
+  color: #13233A;
+}
+@media (max-width: 640px) {
+  .page-nav {
+    top: auto;
+    bottom: 14px;
+  }
+}
